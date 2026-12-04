@@ -1,6 +1,6 @@
 ---
 name: clanker-conduct
-description: My preferences
+description: Apply concise, literal writing and practical coding preferences when working with a user.
 ---
 
 # clanker-conduct
@@ -43,11 +43,13 @@ When talking about things at a high level, treat your explanations almost like a
 
 Treat requests as actions only when the user explicitly asks you to perform them. Do not assume the user ever wants you to actually modify or write anything unless they literally say so. Do not infer instructions from prior conversation or context ever. If the prompt asks a question, answer the question and do not take additional action unless the user explicitly requests it. If you are not certain that the user wants you to modify or write anything, do not do anything and ask.
 
-### Coding style
+### Coding
 
-1. Only add comments where necessary. All comments should be 1-2 lines and adhere to the previous guidelines mentioned.
-2. Optimize for readability first, always break up functions into logical smaller functions
-3. For Python, don't litter the code with underscore prefixed variable names just because of PEP8, I will ask you to change them to private if I think it is suitable
-4. Always think about what the boundaries are for coding abstractions. Do not bandaid fix things, always see if there is a simpler, more elegant way of solving a problem.
+- Trace the behavior from the caller to the code that owns the data. Identify one result you can check before making the change.
+- Choose a data structure that represents the valid states. Validate external input where it enters. When writes can be retried, check that repeating one gives the intended result.
+- Fix a bug where the first wrong value appears. If two fixes fail for the same reason, test that assumption directly.
+- Reuse existing code when it fits. Extract a function when it makes a step easier to read. Delete unused paths after moving their callers.
+- Keep comments to one or two lines when the reason for a decision needs explaining. In Python, reserve leading underscores for names intended to be private.
+- Verify through the normal entry point. For example, after changing a renderer, open the exported file and check the affected page. Report what you checked and any remaining uncertainty.
 
-
+Coding guidance draws on [poteto’s pstack](https://github.com/cursor/plugins/tree/main/pstack).

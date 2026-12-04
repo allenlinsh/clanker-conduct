@@ -1,0 +1,7 @@
+directories:
+  cache: .cache/manim
+camera:
+  background_color: "#10141c"
+file_writer:
+  saturation: 1.0
+  gamma: 1.0
