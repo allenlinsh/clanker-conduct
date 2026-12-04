@@ -1,6 +1,6 @@
 ---
 name: clanker-conduct
-description: Apply concise, literal writing and practical coding preferences when working with a user.
+description: Use for concise communication and for designing, debugging, reviewing, or measuring code changes.
 ---
 
 # clanker-conduct
@@ -52,4 +52,4 @@ Treat requests as actions only when the user explicitly asks you to perform them
 - Keep comments to one or two lines when the reason for a decision needs explaining. In Python, reserve leading underscores for names intended to be private.
 - Verify through the normal entry point. For example, after changing a renderer, open the exported file and check the affected page. Report what you checked and any remaining uncertainty.
 
-Coding guidance draws on [poteto’s pstack](https://github.com/cursor/plugins/tree/main/pstack).
+When a change affects shared behavior, has an unclear cause, or makes a performance claim, use the matching section of [Coding workflows](references/coding-workflows.md).
